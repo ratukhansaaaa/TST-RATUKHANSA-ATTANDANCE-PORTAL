@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal Check-in - TST Attendance System</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-portal">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <span class="logo-icon">📋</span>
+        <span class="logo-text">TST Portal</span>
+      </div>
+      <div class="navbar-menu navbar-portal-menu">
+        <span id="statusBadge" class="badge badge-offline">Offline</span>
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <span class="username" id="username">User</span>
+          <button id="btnLogout" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Panel (shown when logged out) -->
+  <section id="authPanel" class="auth-panel" style="display:none;">
+    <div class="auth-container">
+      <div class="auth-wrapper">
+        <h2 class="auth-title">Masuk ke Portal</h2>
+        <p class="auth-subtitle">Login dengan akun anda untuk melanjutkan</p>
+        
+        <div class="form-group">
+          <label>Username</label>
+          <input id="logUser" type="text" class="form-input" placeholder="Masukkan username anda" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="logPass" type="password" class="form-input" placeholder="Masukkan password anda" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary btn-block btn-large">
+          <span class="btn-text">Masuk</span>
+          <span class="btn-loader" style="display:none;">...</span>
+        </button>
+        <div id="logOut" class="output"></div>
+
+        <div class="auth-divider">
+          <span>Belum punya akun?</span>
+        </div>
+
+        <h3 class="auth-subtitle">Daftar Akun Baru</h3>
+        <div class="form-group">
+          <label>Username</label>
+          <input id="regUser" type="text" class="form-input" placeholder="Pilih username unik" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="regPass" type="password" class="form-input" placeholder="Masukkan password anda" />
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="regRole" class="form-input">
+            <option value="committee">Committee</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button id="btnRegister" class="btn btn-success btn-block btn-large">
+          <span class="btn-text">Daftar</span>
+          <span class="btn-loader" style="display:none;">...</span>
+        </button>
+        <div id="regOut" class="output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container (shown when logged in) -->
+  <div class="portal-container" id="portalPanels" style="display:none;">
+    <!-- Left Sidebar -->
+    <aside class="portal-sidebar">
+      <div class="sidebar-header">
+        <h2>Menu</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active"><a href="#checkin" class="menu-item">✓ Check-in Cepat</a></li>
+        <li><a href="#attendance" class="menu-item">📊 Rekap Attendance</a></li>
+        <li><a href="#session" class="menu-item" id="sessionLink">👤 Session Info</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="portal-content">
+      <!-- Check-in Panel -->
+      <section id="checkin" class="portal-panel">
+        <div class="panel-header">
+          <h2>✓ Check-in Cepat</h2>
+          <p>Proses check-in peserta dengan cepat</p>
+        </div>
+        
+        <div class="form-group">
+          <label>Event ID</label>
+          <input id="ciEvent" type="text" class="form-input" placeholder="e.g., E001" />
+        </div>
+        <div class="form-group">
+          <label>Ticket ID</label>
+          <input id="ciTicket" type="text" class="form-input" placeholder="e.g., T001" />
+        </div>
+        <button id="btnCheckin" class="btn btn-primary btn-block btn-large">
+          <span class="btn-text">Check-in Peserta</span>
+          <span class="btn-loader" style="display:none;">...</span>
+        </button>
+        <div id="ciOut" class="output"></div>
+      </section>
+
+      <!-- Attendance Panel -->
+      <section id="attendance" class="portal-panel">
+        <div class="panel-header">
+          <h2>📊 Rekap Attendance</h2>
+          <p>Lihat daftar peserta yang sudah check-in</p>
+        </div>
+        
+        <div class="form-group">
+          <label>Event ID</label>
+          <input id="attEvent" type="text" class="form-input" placeholder="e.g., E001" />
+        </div>
+        <button id="btnAttendance" class="btn btn-info btn-block btn-large">
+          <span class="btn-text">Lihat Rekap</span>
+          <span class="btn-loader" style="display:none;">...</span>
+        </button>
+        <div id="attOut" class="output"></div>
+      </section>
+
+      <!-- Session Panel -->
+      <section id="session" class="portal-panel">
+        <div class="panel-header">
+          <h2>👤 Informasi Session</h2>
+          <p>Detail akun dan token anda</p>
+        </div>
+        
+        <button id="btnMe" class="btn btn-secondary btn-sm">Refresh Data</button>
+        <div class="info-box">
+          <span class="label">Token:</span>
+          <span id="tokenPreview" class="token">-</span>
+        </div>
+        <div id="meOut" class="output"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>TST Attendance System v1.0 | <a href="/">Home</a> • <a href="#">Docs</a></p>
+  </footer>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

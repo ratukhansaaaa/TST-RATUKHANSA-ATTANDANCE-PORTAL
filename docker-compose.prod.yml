@@ -1,0 +1,20 @@
+services:
+  attendance:
+    build: ./attendance_service
+    env_file: .env
+    container_name: ratu-attendance
+    expose: ["8000"]
+    networks: [tixgo-net]
+
+  portal:
+    build: ./portal_service
+    env_file: .env
+    container_name: ratu
+    ports:
+      - "18082:8000"
+    depends_on: [attendance]
+    networks: [tixgo-net]
+
+networks:
+  tixgo-net:
+    driver: bridge
